@@ -196,6 +196,33 @@ a{color:inherit;}
 }
 @media (min-width:860px){.hero-lede{margin-left:0;}}
 
+/* ---------- 카카오톡 1:1 오픈채팅 안내 배너 ---------- */
+.kakao-banner{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:48px;
+  margin:0 0 14px;
+  padding:11px 15px;
+  border:1.5px solid var(--gold);
+  border-radius:16px;
+  background:var(--tint-gold);
+  color:var(--plum);
+  font-family:var(--font-ui);
+  font-size:13.5px;
+  font-weight:700;
+  line-height:1.55;
+  letter-spacing:.01em;
+  text-align:center;
+  text-decoration:none;
+  box-shadow:var(--shadow-soft);
+}
+.kakao-banner strong{color:var(--coral-deep);font-weight:800;}
+.kakao-banner .kb-arrow{margin-left:3px;font-weight:800;color:var(--coral-deep);}
+.kakao-banner:active{transform:translateY(2px);box-shadow:none;}
+.kakao-banner:focus-visible{outline:3px solid var(--coral-deep);outline-offset:2px;}
+
 /* ---------- 동그란 흰 판 ---------- */
 .panel{
   position:relative;
@@ -1219,6 +1246,31 @@ a{color:inherit;}
 .cta-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #4E0C0A;}
 .cta-btn:focus-visible{outline:3px solid var(--coral-deep);outline-offset:3px;}
 @media (min-width:600px){.cta-btn{width:auto;min-width:320px;}}
+.kakao-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  min-height:54px;
+  margin-top:16px;
+  padding:10px 20px;
+  border-radius:17px;
+  border:2px solid #E0BC00;
+  background:linear-gradient(180deg,#FFEA6B 0%,#FEE500 55%,#E9C400 100%);
+  color:#3A1B14;
+  font-family:var(--font-title);
+  font-weight:800;
+  font-size:19px;
+  letter-spacing:.01em;
+  text-align:center;
+  text-decoration:none;
+  box-shadow:0 5px 0 #A87F00, 0 10px 18px rgba(0,0,0,.22);
+}
+.kakao-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #A87F00;}
+.kakao-cta:focus-visible{outline:3px solid var(--coral-deep);outline-offset:3px;}
+.kakao-cta + .cta-btn{margin-top:10px;}
+@media (min-width:600px){.kakao-cta{width:auto;min-width:320px;}}
 
 /* ---------- 꼬리말 ---------- */
 .foot{display:grid;gap:6px;margin-top:26px;padding:18px 4px 0;border-top:2px dashed var(--line);text-align:center;}
@@ -1406,6 +1458,29 @@ a{color:inherit;}
 }
 .btn-ghost:active{transform:scale(.99);background:var(--panel-soft);}
 .btn-ghost:focus-visible{outline:3px solid var(--coral-deep);outline-offset:2px;}
+.btn-kakao{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  min-height:58px;
+  padding:12px 16px;
+  border-radius:17px;
+  border:2px solid #E0BC00;
+  background:linear-gradient(180deg,#FFEA6B 0%,#FEE500 55%,#E9C400 100%);
+  color:#3A1B14;
+  font-family:var(--font-title);
+  font-weight:800;
+  font-size:21px;
+  letter-spacing:.01em;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+  box-shadow:0 6px 0 #A87F00, 0 12px 20px rgba(0,0,0,.28);
+}
+.btn-kakao:active{transform:translateY(4px);box-shadow:0 2px 0 #A87F00;}
+.btn-kakao:focus-visible{outline:3px solid var(--coral-deep);outline-offset:3px;}
 
 /* 주문 완료 화면 */
 .order-success{text-align:center;}
@@ -1535,7 +1610,7 @@ a{color:inherit;}
   @page{size:A4;margin:13mm 11mm 14mm;}
   html,body{background:var(--panel) !important;}
   body{color:var(--ink) !important;font-size:11pt;line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-  .lacquer-bg, header.hero, .layout > aside.form-panel, .cta, .foot,
+  .lacquer-bg, .kakao-banner, header.hero, .layout > aside.form-panel, .cta, .foot,
   .premium-teaser, .preview-bar, .owner-tools, .chaps-bar, .chaps-toggle,
   .modal-backdrop, .toast, #resultPlaceholder, .placeholder, .result-kicker,
   .cta-main, .teaser-note, .kakao-note{display:none !important;}
@@ -1723,6 +1798,25 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
   font-size:14px;line-height:1.85;color:var(--ink-soft);
 }
 @media (min-width:860px){.hero-lede{margin-left:0;}}
+
+/* ---------- 카카오톡 1:1 오픈채팅 안내 배너 ---------- */
+.kakao-banner{
+  margin:0 0 16px;
+  padding:12px 15px;
+  border:1px solid rgba(242,211,114,.68);
+  border-radius:3px;
+  background:linear-gradient(90deg, rgba(254,229,0,.20) 0%, rgba(42,33,20,.80) 38%, rgba(158,27,27,.46) 100%);
+  color:#FFEBCB;
+  font-family:var(--font-ui);
+  font-size:13.5px;
+  font-weight:700;
+  letter-spacing:.01em;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.55), 0 10px 22px rgba(0,0,0,.42);
+}
+.kakao-banner strong{color:var(--gold-bright);font-weight:800;}
+.kakao-banner .kb-arrow{color:var(--gold-bright);}
+.kakao-banner:active{transform:translateY(2px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.55);}
+.kakao-banner:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
 
 /* ---------- 옻칠 판·금테 두 줄 틀 ---------- */
 .panel{
@@ -2235,6 +2329,15 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
 }
 .cta-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #4E0C0A;}
 .cta-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
+.kakao-cta{
+  font-family:var(--font-title);font-weight:800;border:1px solid rgba(242,211,114,.9);border-radius:4px;
+  background:linear-gradient(180deg,#FFEE7A 0%,#FEE500 55%,#D9B400 100%);
+  color:#3A1B14;
+  box-shadow:0 5px 0 #8C6F1E, 0 12px 20px rgba(0,0,0,.5);
+}
+.kakao-cta:active{transform:translateY(3px);box-shadow:0 1px 0 #8C6F1E;}
+.kakao-cta:focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
+.kakao-cta + .cta-btn{margin-top:10px;}
 
 /* 상담 절차 */
 .flow-steps{margin-top:18px;padding-top:16px;border-top:1px solid rgba(212,175,55,.22);display:grid;gap:8px;text-align:left;}
@@ -2333,6 +2436,14 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
 .btn-primary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
 .btn-ghost{background:#14100E;border:1px solid rgba(212,175,55,.3);color:var(--ink-soft);border-radius:3px;font-family:var(--font-ui);}
 .btn-ghost:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+.btn-kakao{
+  font-family:var(--font-title);font-weight:800;border:1px solid rgba(242,211,114,.9);border-radius:4px;
+  background:linear-gradient(180deg,#FFEE7A 0%,#FEE500 55%,#D9B400 100%);
+  color:#3A1B14;
+  box-shadow:0 5px 0 #8C6F1E, 0 12px 22px rgba(0,0,0,.5);
+}
+.btn-kakao:active{transform:translateY(3px);box-shadow:0 1px 0 #8C6F1E;}
+.btn-kakao:focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
 .success-badge{
   background:linear-gradient(160deg,#F2D372,#C79A2C);color:#3A1B14;
   border:1px solid #FFF1C0;box-shadow:0 0 0 6px rgba(212,175,55,.16), 0 10px 22px rgba(0,0,0,.5);
@@ -2395,7 +2506,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
 
 /* ---------- 인쇄: 신청 유도·고정 단추는 빼고 한지 팔레트로 ---------- */
 @media print{
-  .sticky-cta, .cliffhanger, .faq, .flow-steps, .hunch-box{display:none !important;}
+  .kakao-banner, .sticky-cta, .cliffhanger, .faq, .flow-steps, .hunch-box{display:none !important;}
   .print-cover img{width:52mm;border-radius:4px;padding:0;border:1px solid #C9A24A;}
   .panel::after{display:none !important;}
   body{
@@ -2511,6 +2622,10 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       </figure>
     </div>
   </header>
+
+  <a class="kakao-banner" href="https://open.kakao.com/o/sbbXrd3i" target="_blank" rel="noopener noreferrer">
+    <span class="kb-text">이미 입금하셨나요? <strong>카카오톡 1:1 오픈채팅</strong>으로 성함·생년월일시를 보내 주세요 <span class="kb-arrow" aria-hidden="true">→</span></span>
+  </a>
 
   <main class="layout">
     <aside class="panel form-panel" aria-labelledby="formTitle">
@@ -2629,18 +2744,19 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
         <div class="flow-step"><span class="fs-n">1</span><div><strong>생년월일시·고민 입력 → 무료 풀이 확인</strong><span>위 화면에서 명식과 무료 풀이를 먼저 펼쳐 봅니다.</span></div></div>
         <div class="flow-step"><span class="fs-n">2</span><div><strong>10,000원 계좌이체로 신청</strong><span>‘정밀 해설서 PDF 신청하기’를 눌러 입금자명과 연락처를 남겨 주세요.</span></div></div>
         <div class="flow-step"><span class="fs-n">3</span><div><strong>입금 확인 후 1:1 직접 작성</strong><span>도사가 신청하신 사주와 고민을 하나씩 대입해, 보통 하루 안에 써 내려갑니다.</span></div></div>
-        <div class="flow-step"><span class="fs-n">4</span><div><strong>카톡·당근 채팅으로 PDF 전송</strong><span>입력하신 연락처로 PDF와 1:1 상담 안내를 보내 드립니다.</span></div></div>
+        <div class="flow-step"><span class="fs-n">4</span><div><strong>카카오톡 오픈채팅·당근 채팅으로 PDF 전송</strong><span>입력하신 연락처로 PDF와 1:1 상담 안내를 보내 드립니다.</span></div></div>
       </div>
       <div class="faq" aria-label="자주 묻는 질문">
         <p class="faq-head">상담 전에 많이 묻는 것</p>
         <details><summary>무료 풀이와 정밀 해설서는 뭐가 다른가요?</summary><p>무료 풀이는 누구나 같은 기준으로 계산한 사주 명식과 핵심 풀이입니다. 정밀 해설서는 신청하신 분의 생년월일시와 고민을 놓고 처음부터 끝까지 1:1로 직접 써 내려가는 맞춤 해설서예요.</p></details>
-        <details><summary>입금하고 나면 언제 받을 수 있나요?</summary><p>입금 확인 후 보통 하루 안에 카카오톡·당근 채팅으로 PDF를 보내 드려요. 입금자명과 연락처가 다르면 확인이 늦어질 수 있어요.</p></details>
+        <details><summary>입금하고 나면 언제 받을 수 있나요?</summary><p>입금 확인 후 보통 하루 안에 카카오톡 오픈채팅·당근 채팅으로 PDF를 보내 드려요. 입금자명과 연락처가 다르면 확인이 늦어질 수 있어요.</p></details>
         <details><summary>태어난 시간을 몰라도 되나요?</summary><p>네. ‘모름’을 고르면 시주를 뺀 삼주로 풀이합니다. 시간을 알면 더 자세히 볼 수 있어요.</p></details>
         <details><summary>음력 생일도 되나요?</summary><p>네. 1940~2026년 한국천문연구원 음양력 자료로 양력으로 바꿔 계산하고 윤달도 입력할 수 있어요.</p></details>
         <details><summary>고민이 여러 개인데요?</summary><p>가장 궁금한 것 하나를 고르고, 한 줄 메모에 나머지 고민을 함께 적어 주세요. 정밀 해설서에 함께 담아 드려요.</p></details>
         <details><summary>사주가 꼭 맞나요?</summary><p>풀이는 전통 명리학의 사주 구성을 바탕으로 재미와 참고를 위해 드리는 콘텐츠입니다. 사람의 삶을 단정하지 않으며, 중요한 결정은 현실의 정보와 전문가의 조언을 함께 살펴 주세요.</p></details>
       </div>
-      <p class="cta-contact">신청은 <strong>정밀 해설서 PDF 신청하기</strong> 또는 화면 아래 <strong>신청하기</strong> 단추를 눌러 주세요. 상담 문의는 <strong>당근 채팅</strong>에 “사주 상담”이라고 남겨 주시면 돼요.</p>
+      <p class="cta-contact">신청은 <strong>정밀 해설서 PDF 신청하기</strong> 또는 화면 아래 <strong>신청하기</strong> 단추를 눌러 주세요. 상담 문의는 <strong>당근 채팅</strong>에 “사주 상담”이라고 남겨 주시거나, 아래 <strong>카카오톡 1:1 오픈채팅</strong>으로 바로 연락해 주세요.</p>
+      <a class="kakao-cta" href="https://open.kakao.com/o/sbbXrd3i" target="_blank" rel="noopener noreferrer">💬 카카오톡 1:1 오픈채팅 바로가기</a>
       <a class="cta-btn" href="https://link.inpock.co.kr/jeongminsu" target="_blank" rel="noopener noreferrer">더 많은 생활·혜택 정보 보기</a>
     </div>
   </section>
@@ -2718,7 +2834,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
           <p class="bank-holder">예금주 · <strong>까불다가 망했습니다</strong> · <strong>10,000원</strong></p>
         </div>
 
-        <p class="checkout-note"><strong>일반 자동 출력물이 아닙니다.</strong> 신청하신 분의 생년월일시·성향·고민을 하나씩 대입해 1:1로 직접 써 내려간 맞춤 해설서 PDF를, 입금 확인 후 카카오톡·당근 채팅으로 보내 드려요. 보통 하루 안에 보내 드립니다. 입금자명과 연락처가 다르면 확인이 늦어질 수 있어요.</p>
+        <p class="checkout-note"><strong>일반 자동 출력물이 아닙니다.</strong> 신청하신 분의 생년월일시·성향·고민을 하나씩 대입해 1:1로 직접 써 내려간 맞춤 해설서 PDF를, 입금 확인 후 카카오톡 오픈채팅·당근 채팅으로 보내 드려요. 보통 하루 안에 보내 드립니다. 입금자명과 연락처가 다르면 확인이 늦어질 수 있어요.</p>
 
         <div class="modal-actions">
           <button class="btn-primary" type="submit" id="checkoutSubmit">주문 내용 확인하기</button>
@@ -2733,11 +2849,12 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       <div class="order-summary" id="orderSummary"></div>
       <ul class="order-steps">
         <li><b>1</b><strong>10,000원 입금</strong> — 농협 351-0830-9837-43 (까불다가 망했습니다) 계좌로 입금해 주세요.</li>
-        <li><b>2</b><strong>주문 내용 보내기</strong> — 아래 ‘주문 내용 복사’를 눌러 카카오톡·당근 채팅에 붙여넣어 주세요.</li>
-        <li><b>3</b><strong>PDF 받기</strong> — 입금 확인 후 1:1 맞춤 해설서 PDF와 1:1 카톡 상담 안내를 보내 드려요.</li>
+        <li><b>2</b><strong>‘주문 내용 복사’ 누르기</strong> — 아래 버튼을 누르면 주문 내용이 복사돼요.</li>
+        <li><b>3</b><strong>‘카카오톡 오픈채팅 열기’ 눌러 붙여넣기</strong> — 열린 1:1 오픈채팅 창에 복사한 주문 내용을 붙여넣어 보내 주세요.</li>
       </ul>
       <div class="modal-actions">
         <button class="btn-primary" type="button" id="copyOrderBtn">주문 내용 복사</button>
+        <a class="btn-kakao" href="https://open.kakao.com/o/sbbXrd3i" target="_blank" rel="noopener noreferrer">💬 카카오톡 오픈채팅 열기</a>
         <button class="btn-ghost" type="button" id="checkoutDoneClose">닫기</button>
       </div>
     </div>
@@ -5592,7 +5709,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
     const lines = ['[운명담 · 정밀 인생 해설서 신청]'];
     orderSummaryLines(o).forEach(function(pair){ lines.push(pair[0] + ': ' + pair[1]); });
     lines.push('입금 계좌: 농협 351-0830-9837-43 (예금주 까불다가 망했습니다)');
-    lines.push('입금 후 이 내용을 카카오톡·당근 채팅으로 보내 주세요.');
+    lines.push('입금 후 이 내용을 카카오톡 1:1 오픈채팅(https://open.kakao.com/o/sbbXrd3i) 또는 당근 채팅으로 보내 주세요.');
     return lines.join('\n');
   }
   function handleCheckoutSubmit(ev){
@@ -5647,7 +5764,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
     if(doneClose) doneClose.addEventListener('click', closeCheckout);
     const copyOrderBtn = document.getElementById('copyOrderBtn');
     if(copyOrderBtn) copyOrderBtn.addEventListener('click', function(){
-      if(lastOrder) copyText(orderToText(lastOrder), '주문 내용을 복사했어요. 카톡·당근 채팅에 보내 주세요.');
+      if(lastOrder) copyText(orderToText(lastOrder), '주문 내용을 복사했어요. ‘카카오톡 오픈채팅 열기’를 눌러 붙여넣어 보내 주세요.');
     });
     checkoutModal.addEventListener('click', function(ev){ if(ev.target === checkoutModal) closeCheckout(); });
     document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && !checkoutModal.hidden) closeCheckout(); });
