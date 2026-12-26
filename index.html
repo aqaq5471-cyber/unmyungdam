@@ -1342,6 +1342,7 @@ a{color:inherit;}
 .checkout-field{margin-bottom:12px;}
 .checkout-field label{display:block;margin-bottom:5px;font-size:13px;font-weight:800;color:var(--plum-soft);}
 .checkout-field .req{color:var(--coral-deep);margin-left:2px;}
+.checkout-field .opt{color:inherit;opacity:.62;font-weight:700;font-size:12px;margin-left:4px;}
 .checkout-field input,
 .checkout-field select{
   width:100%;
@@ -2800,12 +2801,19 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
           <p class="field-err" id="contactErr" hidden></p>
         </div>
         <div class="checkout-field">
+          <label for="orderEmail">결과 받으실 이메일 (PDF 발송용) <span class="opt">선택</span></label>
+          <input id="orderEmail" type="email" maxlength="80" placeholder="example@naver.com · 이메일로 바로 받으시려면 입력해 주세요" autocomplete="email" inputmode="email" spellcheck="false">
+          <p class="hint">이메일을 적어 주시면 정밀 해설서 PDF를 메일로 바로 보내 드려요. 카카오톡으로만 받고 싶으시면 비워 두셔도 돼요.</p>
+          <p class="field-err" id="orderEmailErr" hidden></p>
+        </div>
+        <div class="checkout-field">
           <label for="receiveVia">받으실 방법</label>
           <div class="select-wrap">
             <select id="receiveVia">
               <option value="카카오톡">카카오톡</option>
               <option value="문자(SMS)">문자(SMS)</option>
               <option value="당근 채팅">당근 채팅</option>
+              <option value="이메일">이메일</option>
             </select>
           </div>
         </div>
@@ -2834,7 +2842,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
           <p class="bank-holder">예금주 · <strong>까불다가 망했습니다</strong> · <strong>10,000원</strong></p>
         </div>
 
-        <p class="checkout-note"><strong>일반 자동 출력물이 아닙니다.</strong> 신청하신 분의 생년월일시·성향·고민을 하나씩 대입해 1:1로 직접 써 내려간 맞춤 해설서 PDF를, 입금 확인 후 카카오톡 오픈채팅·당근 채팅으로 보내 드려요. 보통 하루 안에 보내 드립니다. 입금자명과 연락처가 다르면 확인이 늦어질 수 있어요.</p>
+        <p class="checkout-note"><strong>일반 자동 출력물이 아닙니다.</strong> 신청하신 분의 생년월일시·성향·고민을 하나씩 대입해 1:1로 직접 써 내려간 맞춤 해설서 PDF를, 입금 확인 후 카카오톡 오픈채팅·당근 채팅으로 보내 드려요. 이메일을 적어 주시면 그 이메일로도 보내 드립니다. 보통 하루 안에 보내 드립니다. 입금자명과 연락처가 다르면 확인이 늦어질 수 있어요.</p>
 
         <div class="modal-actions">
           <button class="btn-primary" type="submit" id="checkoutSubmit">주문 내용 확인하기</button>
@@ -2845,7 +2853,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
     <div id="checkoutDoneView" class="order-success" hidden>
       <div class="success-badge" aria-hidden="true">★</div>
       <h3>주문 내용을 확인해 주세요!</h3>
-      <p class="os-sub">아래 계좌로 10,000원을 입금하시면, 생년월일시와 고민을 보고 1:1로 직접 쓴 정밀 사주 PDF를 만들어 보내 드려요.</p>
+      <p class="os-sub">아래 계좌로 10,000원을 입금하시면, 생년월일시와 고민을 보고 1:1로 직접 쓴 정밀 사주 PDF를 만들어 보내 드려요. 이메일을 적어 주신 경우 그 이메일로도 보내 드려요.</p>
       <div class="order-summary" id="orderSummary"></div>
       <ul class="order-steps">
         <li><b>1</b><strong>10,000원 입금</strong> — 농협 351-0830-9837-43 (까불다가 망했습니다) 계좌로 입금해 주세요.</li>
@@ -2861,7 +2869,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
   </div>
 </div>
 <div class="sticky-cta" id="stickyCta" aria-label="정밀 인생 해설서 신청 바로가기">
-  <div class="sc-text"><strong>정밀 인생 해설서 PDF · 1:1 직접 집필</strong><span>10,000원 · 카톡/당근 전송</span></div>
+  <div class="sc-text"><strong>정밀 인생 해설서 PDF · 1:1 직접 집필</strong><span>10,000원 · 카톡/메일/당근 전송</span></div>
   <button type="button" class="sc-btn open-checkout" id="stickyCtaBtn">신청하기</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -5647,9 +5655,12 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
   const checkoutDoneView = document.getElementById('checkoutDoneView');
   const depositorInput = document.getElementById('depositor');
   const contactInput = document.getElementById('contact');
+  const orderEmailInput = document.getElementById('orderEmail');
   const receiveViaSel = document.getElementById('receiveVia');
   const depositorErr = document.getElementById('depositorErr');
   const contactErr = document.getElementById('contactErr');
+  const orderEmailErr = document.getElementById('orderEmailErr');
+  let viaTouched = false;
   const orderSummaryEl = document.getElementById('orderSummary');
   const cpTargetEl = document.getElementById('cpTarget');
   const modalTitleEl = document.getElementById('checkoutTitle');
@@ -5675,7 +5686,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       const nm = (currentData && currentData.name) || nameInput.value.trim();
       cpTargetEl.textContent = nm ? nm + ' 님의 사주와 고민으로 직접 쓴 1:1 맞춤 해설서' : '생년월일시와 고민을 보고 1:1로 직접 쓰는 맞춤 해설서 PDF';
     }
-    hideFieldError(depositorErr); hideFieldError(contactErr);
+    hideFieldError(depositorErr); hideFieldError(contactErr); hideFieldError(orderEmailErr);
     checkoutModal.hidden = false;
     document.body.style.overflow = 'hidden';
     setTimeout(function(){ if(depositorInput && !depositorInput.value.trim()) depositorInput.focus(); else if(contactInput && !contactInput.value.trim()) contactInput.focus(); }, 90);
@@ -5701,6 +5712,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       ['금액', '10,000원'],
       ['입금자명', o.depositor],
       ['연락처', o.contact + ' (' + o.via + ')'],
+      ['이메일', o.email || '미입력 (카톡·문자로 받음)'],
       ['사주 대상', o.target || '—'],
       ['요즘 고민', o.worry || '—']
     ];
@@ -5710,19 +5722,29 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
     orderSummaryLines(o).forEach(function(pair){ lines.push(pair[0] + ': ' + pair[1]); });
     lines.push('입금 계좌: 농협 351-0830-9837-43 (예금주 까불다가 망했습니다)');
     lines.push('입금 후 이 내용을 카카오톡 1:1 오픈채팅(https://open.kakao.com/o/sbbXrd3i) 또는 당근 채팅으로 보내 주세요.');
+    if(o.email) lines.push('해설서 PDF는 ' + o.email + ' 로도 보내 드립니다.');
     return lines.join('\n');
   }
   function handleCheckoutSubmit(ev){
     if(ev) ev.preventDefault();
-    hideFieldError(depositorErr); hideFieldError(contactErr);
+    hideFieldError(depositorErr); hideFieldError(contactErr); hideFieldError(orderEmailErr);
     const depositor = depositorInput ? depositorInput.value.trim().slice(0, 20) : '';
     const contact = contactInput ? contactInput.value.trim().slice(0, 60) : '';
+    const email = orderEmailInput ? orderEmailInput.value.trim().slice(0, 80) : '';
+    const viaNow = receiveViaSel ? receiveViaSel.value : '카카오톡';
     let bad = false;
+    let emailBad = false;
     if(!depositor){ showFieldError(depositorErr, '입금자명을 적어 주세요.'); bad = true; }
     if(!contact){ showFieldError(contactErr, '결과 받으실 연락처를 적어 주세요.'); bad = true; }
     else if(contact.length < 3){ showFieldError(contactErr, '연락처를 조금 더 정확히 적어 주세요.'); bad = true; }
+    if(email && !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)){
+      showFieldError(orderEmailErr, '이메일 주소를 확인해 주세요. 예: example@naver.com'); bad = true; emailBad = true;
+    } else if(viaNow === '이메일' && !email){
+      showFieldError(orderEmailErr, '이메일로 받으시려면 이메일 주소를 적어 주세요.'); bad = true; emailBad = true;
+    }
     if(bad){
-      if(depositor && !contact && contactInput) contactInput.focus();
+      if(emailBad && orderEmailInput) orderEmailInput.focus();
+      else if(depositor && !contact && contactInput) contactInput.focus();
       return;
     }
     const data = currentData || {};
@@ -5737,7 +5759,8 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       no: makeOrderNo(),
       depositor: depositor,
       contact: contact,
-      via: receiveViaSel ? receiveViaSel.value : '카카오톡',
+      email: email,
+      via: email && (viaNow === '카카오톡' && !viaTouched) ? '이메일' : viaNow,
       target: targetParts.join(' · '),
       worry: worryTxt,
       createdAt: new Date().toISOString()
@@ -5760,6 +5783,14 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
     if(!checkoutModal) return;
     if(checkoutForm) checkoutForm.addEventListener('submit', handleCheckoutSubmit);
     if(checkoutCloseBtn) checkoutCloseBtn.addEventListener('click', closeCheckout);
+    if(receiveViaSel) receiveViaSel.addEventListener('change', function(){ viaTouched = true; });
+    if(orderEmailInput) orderEmailInput.addEventListener('input', function(){
+      hideFieldError(orderEmailErr);
+      if(receiveViaSel && !viaTouched){
+        if(orderEmailInput.value.indexOf('@') > -1) receiveViaSel.value = '이메일';
+        else if(receiveViaSel.value === '이메일') receiveViaSel.value = '카카오톡';
+      }
+    });
     const doneClose = document.getElementById('checkoutDoneClose');
     if(doneClose) doneClose.addEventListener('click', closeCheckout);
     const copyOrderBtn = document.getElementById('copyOrderBtn');
